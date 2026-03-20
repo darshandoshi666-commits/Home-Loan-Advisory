@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Loan Eligibility Calculator | The Financialist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0D556B;
+            --secondary-orange: #F7A823;
+            --dark-bg: #1A1A1A;
+            --light-bg: #F5F5F5;
+            --text-dark: #2C2C2C;
+            --text-light: #FFFFFF;
+            --border-color: #E0E0E0;
+            --success: #4CAF50;
+            --error: #F44336;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header & Logo */
+        header {
+            background: var(--text-light);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--secondary-orange);
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--secondary-orange);
+        }
+
+        .tagline {
+            font-size: 11px;
+            color: var(--secondary-orange);
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--primary-blue);
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 32px;
+            line-height: 1.8;
+        }
+
+        /* Calculator Container */
+        .calculator {
+            background: var(--text-light);
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .calc-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0a3f4f 100%);
+            color: var(--text-light);
+            padding: 40px;
+            text-align: center;
+        }
+
+        .calc-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .calc-header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Form Section */
+        .form-container {
+            padding: 40px;
+        }
+
+        .section-divider {
+            margin: 40px 0;
+            padding-top: 40px;
+            border-top: 2px solid var(--light-bg);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--primary-blue);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: var(--secondary-orange);
+            color: var(--text-white);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .section-badge.optional {
+            background: #C0C0C0;
+        }
+
+        /* Applicant Groups */
+        .applicants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .applicant-card {
+            background: var(--light-bg);
+            padding: 24px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-orange);
+        }
+
+        .applicant-card.applicant-2,
+        .applicant-card.applicant-3 {
+            position: relative;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 20px;
+            padding: 0;
+            display: none;
+        }
+
+        .applicant-card.applicant-2 .remove-btn,
+        .applicant-card.applicant-3 .remove-btn {
+            display: block;
+        }
+
+        .remove-btn:hover {
+            color: var(--error);
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input[type="number"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-family: 'Lato', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: var(--text-light);
+        }
+
+        input[type="number"]:focus,
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(13, 85, 107, 0.1);
+        }
+
+        input[type="number"]::placeholder {
+            color: #999;
+        }
+
+        .input-suffix {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 14px;
+            font-weight: 600;
+            pointer-events: none;
+        }
+
+        /* Radio Group */
+        .radio-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: flex-start;
+            padding: 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--text-light);
+        }
+
+        .radio-option:hover {
+            border-color: var(--primary-blue);
+            background: rgba(13, 85, 107, 0.02);
+        }
+
+        .radio-option input[type="radio"] {
+            cursor: pointer;
+            margin-top: 4px;
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            accent-color: var(--primary-blue);
+        }
+
+        .radio-option input[type="radio"]:checked + .radio-label {
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        .radio-label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .radio-label .title {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text-dark);
+        }
+
+        .radio-label .description {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: rgba(247, 168, 35, 0.1);
+            border-left: 4px solid var(--secondary-orange);
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        .info-box strong {
+            color: var(--primary-blue);
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Lato', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0a3f4f 100%);
+            color: var(--text-light);
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(13, 85, 107, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--light-bg);
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+            min-width: 180px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-blue);
+            color: var(--text-light);
+        }
+
+        .btn-add {
+            background: var(--secondary-orange);
+            color: var(--text-light);
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn-add:hover {
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0a3f4f 100%);
+            color: var(--text-light);
+            padding: 14px 40px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(13, 85, 107, 0.3);
+        }
+
+        /* Results Section */
+        .results-section {
+            display: none;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0a3f4f 100%);
+            color: var(--text-light);
+            padding: 60px 40px;
+            border-radius: 12px;
+            margin-top: 40px;
+            animation: slideIn 0.5s ease;
+        }
+
+        .results-section.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .results-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .result-label {
+            font-size: 12px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .result-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--secondary-orange);
+        }
+
+        .result-subtext {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 8px;
+        }
+
+        /* Caveats Section */
+        .caveats-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .caveats-title {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            font-size: 14px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .caveat-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .caveat-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .caveat-icon {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .cta-section h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .cta-section p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .form-container,
+            .calc-header {
+                padding: 24px;
+            }
+
+            .applicants-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                min-width: unset;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .radio-group {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Error Messages */
+        .error-message {
+            color: var(--error);
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error select {
+            border-color: var(--error);
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">👑</div>
+                <div>
+                    <div class="logo-text">The <span>Financialist</span></div>
+                    <div class="tagline">Plan Life Better</div>
+                </div>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="hero-section">
+            <h1 class="hero-title">Home Loan Eligibility Calculator</h1>
+            <p class="hero-subtitle">Discover your maximum loan eligibility, interest rate, tenure, and charges in just a few clicks. Simple, transparent, and instant.</p>
+        </section>
+
+        <div class="calculator">
+            <div class="calc-header">
+                <h2>Get Your Loan Estimate</h2>
+                <p>Enter your financial details to calculate eligibility</p>
+            </div>
+
+            <form class="form-container" id="loanForm">
+                <!-- Applicant 1 (Mandatory) -->
+                <div class="section-title">
+                    Primary Applicant
+                    <span class="section-badge">Required</span>
+                </div>
+
+                <div class="applicants-grid">
+                    <div class="applicant-card applicant-1">
+                        <div class="card-header">
+                            <span class="card-title">Applicant 1</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="income1">Monthly In-hand Income *</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="income1" name="income1" placeholder="Enter amount" min="0" step="1000" required>
+                                <span class="input-suffix">₹</span>
+                            </div>
+                            <div class="error-message">Please enter a valid income</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cibil1">CIBIL Score *</label>
+                            <input type="number" id="cibil1" name="cibil1" placeholder="300 - 900" min="300" max="900" required>
+                            <div class="error-message">CIBIL score must be between 300-900</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="age1">Age *</label>
+                            <input type="number" id="age1" name="age1" placeholder="Enter age" min="18" max="70" required>
+                            <div class="error-message">Age must be between 18-70</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Applicant 2 (Optional) -->
+                <div id="applicant2Container" style="display: none;">
+                    <div class="section-divider">
+                        <div class="section-title">
+                            Secondary Applicant
+                            <span class="section-badge optional">Optional</span>
+                        </div>
+                    </div>
+
+                    <div class="applicants-grid">
+                        <div class="applicant-card applicant-2">
+                            <div class="card-header">
+                                <span class="card-title">Applicant 2</span>
+                                <button type="button" class="remove-btn" onclick="removeApplicant(2)">✕</button>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="income2">Monthly In-hand Income</label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="income2" name="income2" placeholder="Enter amount" min="0" step="1000">
+                                    <span class="input-suffix">₹</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cibil2">CIBIL Score</label>
+                                <input type="number" id="cibil2" name="cibil2" placeholder="300 - 900" min="300" max="900">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="age2">Age</label>
+                                <input type="number" id="age2" name="age2" placeholder="Enter age" min="18" max="70">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Applicant 3 (Optional) -->
+                <div id="applicant3Container" style="display: none;">
+                    <div class="section-divider">
+                        <div class="section-title">
+                            Tertiary Applicant
+                            <span class="section-badge optional">Optional</span>
+                        </div>
+                    </div>
+
+                    <div class="applicants-grid">
+                        <div class="applicant-card applicant-3">
+                            <div class="card-header">
+                                <span class="card-title">Applicant 3</span>
+                                <button type="button" class="remove-btn" onclick="removeApplicant(3)">✕</button>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="income3">Monthly In-hand Income</label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="income3" name="income3" placeholder="Enter amount" min="0" step="1000">
+                                    <span class="input-suffix">₹</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cibil3">CIBIL Score</label>
+                                <input type="number" id="cibil3" name="cibil3" placeholder="300 - 900" min="300" max="900">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="age3">Age</label>
+                                <input type="number" id="age3" name="age3" placeholder="Enter age" min="18" max="70">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Applicant Button -->
+                <div id="addApplicantBtnContainer">
+                    <button type="button" class="btn-add" onclick="addApplicant()" id="addApplicantBtn">+ Add Another Applicant</button>
+                </div>
+
+                <!-- Property Details -->
+                <div class="section-divider">
+                    <div class="section-title">
+                        Property Details
+                        <span class="section-badge">Required</span>
+                    </div>
+                </div>
+
+                <div class="applicants-grid">
+                    <div class="applicant-card">
+                        <div class="form-group">
+                            <label for="propertyValue">Property Value (including GST, excluding stamp duty) *</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="propertyValue" name="propertyValue" placeholder="Enter amount" min="0" step="100000" required>
+                                <span class="input-suffix">₹</span>
+                            </div>
+                            <div class="error-message">Please enter a valid property value</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="existingProperties">Number of Existing Properties (apart from the one you're buying) *</label>
+                            <input type="number" id="existingProperties" name="existingProperties" placeholder="0" min="0" max="10" required value="0">
+                            <div class="error-message">Please enter a valid number</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loan Type Selection -->
+                <div class="section-divider">
+                    <div class="section-title">
+                        Loan Type
+                        <span class="section-badge">Required</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <strong>Home Saver Facility:</strong> Enables you to park surplus funds into an account linked to your home loan. Interest is calculated on the net amount (Gross loan principal minus saver account balance), reducing your interest outgo. However, loans with this facility are <strong>20-25 basis points more expensive on ROI</strong>. Your EMI remains constant, but you effectively prepay portions of the loan. This is ideal if you have sizable liquidity but want to leverage lower interest rates and generate higher leveraged returns on investments.
+                </div>
+
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="loanType" value="classic" required checked>
+                        <div class="radio-label">
+                            <span class="title">Classic Home Loan</span>
+                            <span class="description">Standard home loan with fixed EMI and interest calculated on full loan amount</span>
+                        </div>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="loanType" value="homesaver" required>
+                        <div class="radio-label">
+                            <span class="title">Home Loan with Saver/OD Facility</span>
+                            <span class="description">Interest calculated on net balance. Ideal for those with surplus liquidity</span>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="button-group">
+                    <button type="submit" class="btn-primary">Calculate Eligibility</button>
+                    <button type="reset" class="btn-secondary">Clear All</button>
+                </div>
+            </form>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection">
+                <div class="results-header">
+                    <h3>Your Loan Estimate</h3>
+                    <p>Based on your financial profile</p>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-label">Maximum Eligible Loan</div>
+                        <div class="result-value" id="maxLoan">₹0</div>
+                        <div class="result-subtext">Based on 80% LTV</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Interest Rate (ROI)</div>
+                        <div class="result-value" id="roi">7.0%</div>
+                        <div class="result-subtext" id="roiSubtext">Expected range</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Processing Charges</div>
+                        <div class="result-value" id="charges">₹0</div>
+                        <div class="result-subtext" id="chargesPercent">Approx. charges</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Maximum Tenure</div>
+                        <div class="result-value" id="tenure">20</div>
+                        <div class="result-subtext">Years</div>
+                    </div>
+                </div>
+
+                <div class="caveats-section">
+                    <div class="caveats-title">IMPORTANT TERMS & CAVEATS</div>
+                    <div class="caveat-item">
+                        <div class="caveat-icon">a</div>
+                        <div>The total value of the loan is an estimate based on 80% as Loan to Value ratio. LTV ratio differs across banks and ranges between 75-90%.</div>
+                    </div>
+                    <div class="caveat-item">
+                        <div class="caveat-icon">b</div>
+                        <div>The tenure is subject to bank's assessment. We will confirm the same once we submit the final set of documents to the bank.</div>
+                    </div>
+                    <div class="caveat-item">
+                        <div class="caveat-icon">c</div>
+                        <div>The ROI is not a commitment, but an expected range you are likely to be offered. The bank retains the final decision on the ROI, which will be conveyed once we get the final sanction from the bank.</div>
+                    </div>
+                    <div class="caveat-item">
+                        <div class="caveat-icon">d</div>
+                        <div>PSU banks are cheaper than private banks. We try to talk to 2-3 PSUs and 1-2 private banks to get the most suitable loan amount, cheapest ROI, competitive charges, and fast turnaround time.</div>
+                    </div>
+                    <div class="caveat-item">
+                        <div class="caveat-icon">e</div>
+                        <div>Turnaround time at a PSU is approximately 4 weeks from shortlisting the bank and providing all documents. For a private bank, it's approximately 3 weeks. We will endeavour to expedite if needed, though certain uncontrollable factors may cause delays of 1-2 weeks.</div>
+                    </div>
+                    <div class="caveat-item">
+                        <div class="caveat-icon">f</div>
+                        <div><strong>Charges comprise:</strong> Government charges (stamp duty, notice of intimation, CERSAI, etc.) and bank charges (processing fees, technical fees, legal diligence, valuation, etc.).</div>
+                    </div>
+                    <div class="caveat-item">
+                        <div class="caveat-icon">g</div>
+                        <div>The Financialist does not charge any fees to clients for helping them procure a home loan and for liaising with multiple banks.</div>
+                    </div>
+                    <div class="caveat-item">
+                        <div class="caveat-icon">h</div>
+                        <div>The indicative quote is applicable for normal cases. Extraordinary cases with property ownership issues, CIBIL debts, or other complications will be assessed on a case-by-case basis.</div>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <h4>Ready to Get Started?</h4>
+                    <p>Schedule a call with our advisors for detailed guidance and to explore the best loan options for your situation.</p>
+                    <a href="https://calendar.app.google/NAX6yHQUdedyVQjq8" target="_blank" class="cta-btn">Schedule Your Advisory Call</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let applicantsAdded = 1;
+        const loanForm = document.getElementById('loanForm');
+
+        // Form Submission
+        loanForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Validate form
+            if (!validateForm()) {
+                return;
+            }
+
+            // Calculate results
+            calculateResults();
+
+            // Show results
+            document.getElementById('resultsSection').classList.add('active');
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        // Form Validation
+        function validateForm() {
+            let isValid = true;
+
+            // Validate Applicant 1 (mandatory)
+            const income1 = parseFloat(document.getElementById('income1').value);
+            const cibil1 = parseInt(document.getElementById('cibil1').value);
+            const age1 = parseInt(document.getElementById('age1').value);
+
+            if (!income1 || income1 <= 0) {
+                markFieldError('income1');
+                isValid = false;
+            } else {
+                clearFieldError('income1');
+            }
+
+            if (!cibil1 || cibil1 < 300 || cibil1 > 900) {
+                markFieldError('cibil1');
+                isValid = false;
+            } else {
+                clearFieldError('cibil1');
+            }
+
+            if (!age1 || age1 < 18 || age1 > 70) {
+                markFieldError('age1');
+                isValid = false;
+            } else {
+                clearFieldError('age1');
+            }
+
+            // Validate property details
+            const propertyValue = parseFloat(document.getElementById('propertyValue').value);
+            const existingProperties = parseInt(document.getElementById('existingProperties').value);
+
+            if (!propertyValue || propertyValue <= 0) {
+                markFieldError('propertyValue');
+                isValid = false;
+            } else {
+                clearFieldError('propertyValue');
+            }
+
+            if (existingProperties < 0) {
+                markFieldError('existingProperties');
+                isValid = false;
+            } else {
+                clearFieldError('existingProperties');
+            }
+
+            // Validate optional applicants if they have data
+            if (document.getElementById('applicant2Container').style.display !== 'none') {
+                if (!validateApplicant(2)) {
+                    isValid = false;
+                }
+            }
+
+            if (document.getElementById('applicant3Container').style.display !== 'none') {
+                if (!validateApplicant(3)) {
+                    isValid = false;
+                }
+            }
+
+            return isValid;
+        }
+
+        function validateApplicant(num) {
+            const income = parseFloat(document.getElementById(`income${num}`).value);
+            const cibil = parseInt(document.getElementById(`cibil${num}`).value);
+            const age = parseInt(document.getElementById(`age${num}`).value);
+
+            let isValid = true;
+
+            // Only validate if any field has data
+            const hasData = income || cibil || age;
+
+            if (hasData) {
+                if (!income || income <= 0) {
+                    markFieldError(`income${num}`);
+                    isValid = false;
+                } else {
+                    clearFieldError(`income${num}`);
+                }
+
+                if (!cibil || cibil < 300 || cibil > 900) {
+                    markFieldError(`cibil${num}`);
+                    isValid = false;
+                } else {
+                    clearFieldError(`cibil${num}`);
+                }
+
+                if (!age || age < 18 || age > 70) {
+                    markFieldError(`age${num}`);
+                    isValid = false;
+                } else {
+                    clearFieldError(`age${num}`);
+                }
+            }
+
+            return isValid;
+        }
+
+        function markFieldError(fieldId) {
+            const field = document.getElementById(fieldId);
+            field.parentElement.parentElement.classList.add('error');
+        }
+
+        function clearFieldError(fieldId) {
+            const field = document.getElementById(fieldId);
+            field.parentElement.parentElement.classList.remove('error');
+        }
+
+        // Calculate Results
+        function calculateResults() {
+            // Collect data
+            const incomes = [];
+            const cibils = [];
+            let highestIncome = 0;
+            let highestIncomeAge = 0;
+
+            for (let i = 1; i <= 3; i++) {
+                const income = parseFloat(document.getElementById(`income${i}`).value) || 0;
+                const cibil = parseInt(document.getElementById(`cibil${i}`).value) || 0;
+                const age = parseInt(document.getElementById(`age${i}`).value) || 0;
+
+                if (income > 0) {
+                    incomes.push(income);
+                    cibils.push(cibil);
+
+                    if (income > highestIncome) {
+                        highestIncome = income;
+                        highestIncomeAge = age;
+                    }
+                }
+            }
+
+            const totalIncome = incomes.reduce((a, b) => a + b, 0);
+            const avgCibil = Math.round(cibils.reduce((a, b) => a + b, 0) / cibils.length);
+            const propertyValue = parseFloat(document.getElementById('propertyValue').value);
+            const existingProperties = parseInt(document.getElementById('existingProperties').value);
+            const loanType = document.querySelector('input[name="loanType"]:checked').value;
+
+            // Calculate ROI
+            let roi = calculateROI(avgCibil, existingProperties, propertyValue, loanType);
+
+            // Calculate Max Loan
+            const maxLoan = calculateMaxLoan(totalIncome, propertyValue, highestIncomeAge);
+
+            // Calculate Charges
+            const chargesPercent = calculateCharges(maxLoan);
+            const charges = (maxLoan * chargesPercent) / 100;
+
+            // Calculate Tenure
+            const maxTenure = Math.min(30, 60 - highestIncomeAge);
+
+            // Update results
+            document.getElementById('maxLoan').textContent = '₹' + formatCurrency(maxLoan);
+            document.getElementById('roi').textContent = roi.toFixed(2) + '%';
+            document.getElementById('roiSubtext').textContent = `CIBIL: ${avgCibil} | Properties: ${existingProperties} | ${loanType === 'classic' ? 'Classic' : 'Home Saver'}`;
+            document.getElementById('charges').textContent = '₹' + formatCurrency(charges);
+            document.getElementById('chargesPercent').textContent = chargesPercent.toFixed(2) + '% of loan amount';
+            document.getElementById('tenure').textContent = maxTenure;
+        }
+
+        function calculateROI(avgCibil, existingProperties, propertyValue, loanType) {
+            let roi = 7.2;
+
+            if (loanType === 'classic') {
+                // Classic Home Loan
+                if (existingProperties >= 2) {
+                    if (avgCibil >= 795) roi = 7.7;
+                    else if (avgCibil >= 780) roi = 7.8;
+                    else if (avgCibil >= 750) roi = 7.9;
+                    else roi = 7.95;
+                } else {
+                    if (avgCibil >= 795) roi = 7.15;
+                    else if (avgCibil >= 780) roi = 7.25;
+                    else if (avgCibil >= 750) roi = 7.4;
+                    else roi = 7.5;
+                }
+            } else {
+                // Home Saver Facility
+                if (propertyValue <= 20000000) {
+                    // Up to 2 Cr
+                    if (existingProperties >= 2) {
+                        if (avgCibil >= 795) roi = 7.65;
+                        else if (avgCibil >= 780) roi = 7.7;
+                        else if (avgCibil >= 750) roi = 7.75;
+                        else roi = 7.8;
+                    } else {
+                        if (avgCibil >= 795) roi = 7.15;
+                        else if (avgCibil >= 780) roi = 7.2;
+                        else if (avgCibil >= 750) roi = 7.25;
+                        else roi = 7.3;
+                    }
+                } else {
+                    // Above 2 Cr
+                    if (existingProperties >= 2) {
+                        if (avgCibil >= 795) roi = 7.9;
+                        else if (avgCibil >= 780) roi = 7.95;
+                        else if (avgCibil >= 750) roi = 8.0;
+                        else roi = 8.05;
+                    } else {
+                        if (avgCibil >= 795) roi = 7.4;
+                        else if (avgCibil >= 780) roi = 7.45;
+                        else if (avgCibil >= 750) roi = 7.5;
+                        else roi = 7.55;
+                    }
+                }
+            }
+
+            return roi;
+        }
+
+        function calculateMaxLoan(totalIncome, propertyValue, highestIncomeAge) {
+            const multipliers = {
+                '18-30': 125,
+                '30-40': 115,
+                '40-50': 100,
+                '50+': 60
+            };
+
+            let ageGroup = '50+';
+            if (highestIncomeAge >= 18 && highestIncomeAge < 30) ageGroup = '18-30';
+            else if (highestIncomeAge >= 30 && highestIncomeAge < 40) ageGroup = '30-40';
+            else if (highestIncomeAge >= 40 && highestIncomeAge < 50) ageGroup = '40-50';
+
+            const multiplier = multipliers[ageGroup];
+            const incomeBased = totalIncome * 0.8 * multiplier;
+            const propertyBased = propertyValue * 0.8;
+            const maxLoan = Math.min(incomeBased, propertyBased);
+
+            return maxLoan;
+        }
+
+        function calculateCharges(maxLoan) {
+            if (maxLoan <= 10000000) return 0.775;
+            else if (maxLoan <= 20000000) return 0.7;
+            else if (maxLoan <= 30000000) return 0.65;
+            else if (maxLoan <= 40000000) return 0.575;
+            else return 0.525;
+        }
+
+        function formatCurrency(value) {
+            return Math.round(value).toLocaleString('en-IN');
+        }
+
+        // Add Applicant
+        function addApplicant() {
+            if (applicantsAdded === 1) {
+                document.getElementById('applicant2Container').style.display = 'block';
+                applicantsAdded = 2;
+                document.getElementById('addApplicantBtn').textContent = '+ Add Another Applicant';
+            } else if (applicantsAdded === 2) {
+                document.getElementById('applicant3Container').style.display = 'block';
+                applicantsAdded = 3;
+                document.getElementById('addApplicantBtn').style.display = 'none';
+            }
+        }
+
+        // Remove Applicant
+        function removeApplicant(num) {
+            document.getElementById(`applicant${num}Container`).style.display = 'none';
+
+            // Clear fields
+            document.getElementById(`income${num}`).value = '';
+            document.getElementById(`cibil${num}`).value = '';
+            document.getElementById(`age${num}`).value = '';
+
+            applicantsAdded = num - 1;
+
+            if (applicantsAdded < 3) {
+                document.getElementById('addApplicantBtn').style.display = 'block';
+            }
+        }
+
+        // Clear form on reset
+        loanForm.addEventListener('reset', function() {
+            document.getElementById('resultsSection').classList.remove('active');
+            document.getElementById('applicant2Container').style.display = 'none';
+            document.getElementById('applicant3Container').style.display = 'none';
+            document.getElementById('addApplicantBtn').style.display = 'block';
+            applicantsAdded = 1;
+
+            // Clear errors
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.classList.remove('error');
+            });
+        });
+    </script>
+</body>
+</html>
